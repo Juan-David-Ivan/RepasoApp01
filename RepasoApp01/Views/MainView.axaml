@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:RepasoApp01.ViewModels"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RepasoApp01.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+    <StackPanel>
+        <Button Content="Mostrar usuarios"
+                Command="{Binding ObtenerUsuariosCommand}"></Button>
+        <ListBox ItemsSource="{Binding ListaUsuarios}" Width="300" Name="ListBoxUsuarios">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel >
+                        <Image asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}"></Image>
+                        <TextBlock Text="{Binding Email}"></TextBlock>
+                        <TextBlock Text="{Binding Nombre}"></TextBlock>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <Button Content="Login"
+                Command="{Binding LoginUsuarioCommand}"
+                CommandParameter="{Binding ElementName= ListBoxUsuarios, Path=SelectedItem}"></Button>
+        <Button Content="Registrar con Google"
+                Command="{Binding RegisterUserCommand}"></Button>
+    </StackPanel>
+    
+</UserControl>
